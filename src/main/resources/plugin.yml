@@ -1,0 +1,74 @@
+name: ChatModeration
+version: 1.0.0
+main: com.maghreb.chatmoderation.ChatModeration
+api-version: 1.21
+author: Maghreb SMP
+description: Chat Moderation Plugin for Paper/Spigot 1.21.11
+website: https://maghreb-smp.com
+
+commands:
+  mute:
+    description: Temporarily mute a player
+    usage: /mute <player> <duration> <reason>
+    permission: chatmoderation.mute
+    permission-message: "&cYou don't have permission to use this command."
+    aliases: [tempmute]
+  unmute:
+    description: Remove an active mute
+    usage: /unmute <player>
+    permission: chatmoderation.unmute
+    permission-message: "&cYou don't have permission to use this command."
+  mutecheck:
+    description: Check mute information for a player
+    usage: /mutecheck <player>
+    permission: chatmoderation.check
+    permission-message: "&cYou don't have permission to use this command."
+    aliases: [muteinfo]
+  clearchat:
+    description: Clear global chat
+    usage: /clearchat
+    permission: chatmoderation.clear
+    permission-message: "&cYou don't have permission to use this command."
+    aliases: [cc]
+  chat:
+    description: Manage global chat settings
+    usage: /chat <toggle|reload>
+    permission: chatmoderation.toggle
+    permission-message: "&cYou don't have permission to use this command."
+    sub-commands:
+      toggle:
+        description: Enable or disable global chat
+        permission: chatmoderation.toggle
+      reload:
+        description: Reload plugin configuration
+        permission: chatmoderation.admin
+
+permissions:
+  chatmoderation.mute:
+    description: Allows muting players
+    default: op
+  chatmoderation.unmute:
+    description: Allows unmuting players
+    default: op
+  chatmoderation.check:
+    description: Allows checking mute information
+    default: op
+  chatmoderation.clear:
+    description: Allows clearing global chat
+    default: op
+  chatmoderation.toggle:
+    description: Allows toggling global chat
+    default: op
+  chatmoderation.bypass:
+    description: Bypasses all chat restrictions
+    default: op
+  chatmoderation.admin:
+    description: Full admin access including config reload
+    default: op
+    children:
+      chatmoderation.mute: true
+      chatmoderation.unmute: true
+      chatmoderation.check: true
+      chatmoderation.clear: true
+      chatmoderation.toggle: true
+      chatmoderation.bypass: true

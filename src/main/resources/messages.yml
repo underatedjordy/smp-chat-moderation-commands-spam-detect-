@@ -1,0 +1,88 @@
+# Chat Moderation Messages
+# All messages support color codes (&) and PlaceholderAPI placeholders
+
+prefix: "&8[&6ChatMod&8] &r"
+
+# General Messages
+no-permission: "&cYou don't have permission to perform this command."
+player-not-found: "&cPlayer '&e%player%&c' not found."
+player-offline: "&cPlayer '&e%player%&c' is not online."
+invalid-arguments: "&cInvalid arguments. Usage: %usage%"
+invalid-duration: "&cInvalid duration format. Use: 10s, 5m, 2h, 7d, or permanent"
+console-only: "&cThis command can only be run by a player."
+
+# Mute Commands
+mute:
+  success: "&aSuccessfully muted &e%player% &afor &e%duration% &awith reason: &e%reason%"
+  success-permanent: "&aSuccessfully permanently muted &e%player% &awith reason: &e%reason%"
+  already-muted: "&cPlayer &e%player% &cis already muted."
+  self-mute: "&cYou cannot mute yourself."
+  target-has-bypass: "&cYou cannot mute this player (they have bypass permission)."
+  notify-target: "&cYou have been muted for &e%duration% &cby &e%staff% &cwith reason: &e%reason%"
+  notify-target-permanent: "&cYou have been permanently muted by &e%staff% &cwith reason: &e%reason%"
+  staff-notify: "&e%staff% &7muted &e%player% &7for &e%duration% &7(| &e%reason% &7)"
+
+unmute:
+  success: "&aSuccessfully unmuted &e%player%&a."
+  not-muted: "&cPlayer &e%player% &cis not currently muted."
+  notify-target: "&aYou have been unmuted by &e%staff%&a."
+  staff-notify: "&e%staff% &7unmuted &e%player%&7."
+
+mutecheck:
+  header: "&8&m---&8[ &6Mute Info: &e%player% &8]&m---"
+  not-muted: "&aPlayer &e%player% &ais not currently muted."
+  muted: "&cPlayer &e%player% &cis currently muted."
+  reason: "&7Reason: &e%reason%"
+  muted-by: "&7Muted by: &e%staff%"
+  expires: "&7Expires: &e%expiration%"
+  permanent: "&7Expires: &cPermanent"
+  remaining: "&7Time remaining: &e%remaining%"
+  footer: "&8&m------------------------------"
+
+# Chat Cooldown
+cooldown:
+  message: "&cPlease wait &e%seconds% &csecond(s) before sending another message."
+
+# Spam Detection
+spam:
+  detected: "&cSpam detected! Your message was blocked."
+  muted: "&cYou have been muted for &e%duration% &cfor spamming."
+  staff-notify: "&c[Spam] &e%player% &7was muted for spamming."
+
+# Repeated Message
+repeated:
+  message: "&cDon't repeat the same message."
+  staff-notify: "&c[Repeat] &e%player% &7sent the same message multiple times."
+
+# Blocked Words
+blocked-words:
+  message: "&cYour message contains blocked words."
+  replaced: "&cYour message was filtered."
+  staff-notify: "&c[Filter] &e%player% &7tried to send a message with blocked words: &e%message%"
+
+# Chat Clear
+clearchat:
+  success: "&eChat has been cleared by &6%staff%&e."
+  notify-all: "&eChat was cleared by &6%staff%&e."
+
+# Global Chat Toggle
+global-chat:
+  enabled: "&aGlobal chat has been enabled by &e%staff%&a."
+  disabled: "&cGlobal chat has been disabled by &e%staff%&c."
+  currently-disabled: "&cGlobal chat is currently disabled."
+  currently-enabled: "&aGlobal chat is currently enabled."
+
+# Configuration Reload
+reload:
+  success: "&aConfiguration reloaded successfully."
+  error: "&cError reloading configuration: %error%"
+
+# Update Checker
+update:
+  available: "&eA new version of ChatModeration is available: &a%version%"
+  current: "&aYou are running the latest version."
+
+# Mute Expired
+mute-expired:
+  notify-player: "&aYour mute has expired."
+  notify-staff: "&e%player%'s mute has expired."

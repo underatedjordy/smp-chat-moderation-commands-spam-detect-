@@ -1,0 +1,100 @@
+# Chat Moderation Configuration
+# Paper/Spigot 1.21.11
+
+# Chat Cooldown Settings
+chat-cooldown:
+  enabled: true
+  cooldown-seconds: 3
+  bypass-permission: "chatmoderation.bypass"
+
+# Spam Detection Settings
+spam-detection:
+  enabled: true
+  # Maximum messages allowed in the time window
+  max-messages: 5
+  # Time window in seconds
+  time-window-seconds: 10
+  # Action to take when spam is detected: WARN, MUTE, KICK
+  action: "MUTE"
+  # Mute duration for spam (supports s, m, h, d, permanent)
+  mute-duration: "5m"
+  bypass-permission: "chatmoderation.bypass"
+
+# Repeated Message Detection
+repeated-message:
+  enabled: true
+  # Number of identical messages before blocking
+  max-repeats: 3
+  bypass-permission: "chatmoderation.bypass"
+
+# Blocked Words Filter
+blocked-words:
+  enabled: true
+  # List of blocked words (case-insensitive)
+  words:
+    - "badword1"
+    - "badword2"
+    - "badword3"
+  # Replacement character for blocked words
+  replacement-character: "*"
+  # Action when blocked word detected: REPLACE, BLOCK, MUTE
+  action: "REPLACE"
+  # Mute duration if action is MUTE
+  mute-duration: "10m"
+  bypass-permission: "chatmoderation.bypass"
+
+# Mute System Settings
+mute-system:
+  # Default mute reason if none provided
+  default-reason: "No reason provided"
+  # Format for mute expiration display
+  time-format: "dd/MM/yyyy HH:mm"
+  # Notify staff when a player is muted
+  notify-staff-on-mute: true
+  # Notify staff when a player is unmuted
+  notify-staff-on-unmute: true
+  # Permission for staff notifications
+  staff-notification-permission: "chatmoderation.admin"
+
+# Global Chat Settings
+global-chat:
+  enabled: true
+  # Message when chat is disabled
+  disabled-message: "&cGlobal chat is currently disabled."
+  # Message when chat is enabled
+  enabled-message: "&aGlobal chat has been enabled."
+  bypass-permission: "chatmoderation.bypass"
+
+# Chat Clear Settings
+chat-clear:
+  # Number of lines to clear (visual effect)
+  lines: 100
+  # Message shown when chat is cleared
+  clear-message: "&eChat has been cleared by &6%staff%&e."
+  # Permission required to see clear message
+  see-clear-message-permission: "chatmoderation.clear"
+
+# Storage Settings
+storage:
+  # Storage type: FILE (JSON) or MYSQL
+  type: "FILE"
+  # File storage settings
+  file:
+    # File name for mute data
+    filename: "mutes.json"
+  # MySQL settings (if type is MYSQL)
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "chatmoderation"
+    username: "root"
+    password: ""
+    table: "mutes"
+    # Connection pool settings
+    pool-size: 10
+
+# Update Checker
+update-checker:
+  enabled: true
+  # Notify players with admin permission on join
+  notify-on-join: true
